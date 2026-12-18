@@ -8,6 +8,32 @@ const skills = [
   { name: "Python", percentage: 80, color: "#3776AB", icon: FaPython },
 ];
 
+const categories = [
+  {
+    title: "Frontend",
+    technologies: [
+      "React",
+      "JavaScript",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    title: "Backend",
+    technologies: ["Node.js", "Express.js", "REST APIs", "Prisma"],
+  },
+  {
+    title: "Databases",
+    technologies: ["PostgreSQL", "MongoDB", "MySQL", "SQLite"],
+  },
+  {
+    title: "AI & Tools",
+    technologies: ["Python", "Machine Learning", "Git", "GitHub", "VS Code"],
+  },
+];
+
 const Skills = () => {
   const [visible, setVisible] = useState(false);
 
@@ -19,40 +45,40 @@ const Skills = () => {
   return (
     <section
       id="skills"
-      className="min-h-screen flex items-center py-20 px-4 sm:px-6 overflow-hidden relative"
+      className="min-h-screen py-16 px-5 sm:px-8 overflow-hidden relative"
     >
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-40 left-0 w-80 h-80 bg-red-500/5 rounded-full blur-xl" />
-        <div className="absolute bottom-40 right-0 w-80 h-80 bg-red-500/10 rounded-full blur-xl" />
+      {/* Background decoration */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-40 left-0 w-72 h-72 bg-red-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-0 w-72 h-72 bg-red-500/10 rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-6xl mx-auto w-full relative z-10">
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 mb-5">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-              Expertise
-            </span>
-          </div>
+      <div className="max-w-6xl mx-auto relative z-10">
+        {/* Heading */}
+        <div className="text-center mb-14">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 text-red-600 text-xs font-semibold mb-5">
+            MY EXPERTISE
+          </span>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white">
-            My <span className="text-red-500 dark:text-red-400">Skills</span>
-          </h2>
+          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">
+            My <span className="text-red-600">Skills</span>
+          </h1>
 
-          <p className="mt-4 text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I build with React, Node.js, JavaScript, and Python — from
-            interactive interfaces to APIs and scripts.
+          <p className="mt-4 text-gray-600 dark:text-gray-300 max-w-xl mx-auto">
+            Technologies and tools I use to build modern web applications and
+            explore Artificial Intelligence.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+        {/* Circular Skills */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-20">
           {skills.map((skill) => {
             const radius = 60;
             const circumference = 2 * Math.PI * radius;
             const shown = visible ? skill.percentage : 0;
             const offset = circumference - (shown / 100) * circumference;
-            const size = 150;
             const Icon = skill.icon;
+            const size = 150;
 
             return (
               <div key={skill.name} className="flex flex-col items-center">
@@ -67,6 +93,7 @@ const Skills = () => {
                       strokeWidth="10"
                       className="dark:stroke-gray-700"
                     />
+
                     <circle
                       cx={size / 2}
                       cy={size / 2}
@@ -89,12 +116,43 @@ const Skills = () => {
                   </div>
                 </div>
 
-                <h3 className="mt-4 text-base font-medium text-center text-gray-500 dark:text-gray-200">
+                <h3 className="mt-4 font-semibold text-gray-700 dark:text-gray-200">
                   {skill.name}
                 </h3>
               </div>
             );
           })}
+        </div>
+
+        {/* Technology Categories */}
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-8">
+            Technologies I <span className="text-red-600">Work With</span>
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {categories.map((category) => (
+              <div
+                key={category.title}
+                className="bg-white dark:bg-zinc-900 rounded-xl p-5 border border-gray-100 dark:border-zinc-800 shadow-sm hover:shadow-md transition-all duration-300"
+              >
+                <h3 className="text-lg font-bold text-zinc-800 mb-4">
+                  {category.title}
+                </h3>
+
+                <div className="flex flex-wrap gap-2">
+                  {category.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-2 rounded-lg text-sm bg-red-50 dark:bg-zinc-800 text-gray-700 dark:text-gray-200 hover:bg-red-600 hover:text-white transition-colors duration-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,27 +1,36 @@
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  FaPalette,
+  FaCode,
+  FaBrain,
+} from "react-icons/fa";
 
 const services = [
   {
     title: "Web Design",
+    icon: FaPalette,
     description:
-      "I design clean, modern, and user-friendly websites with a focus on responsive layouts, clear visuals, and smooth navigation. My goal is to create attractive and functional web interfaces that deliver a great experience on any device.",
+      "Creating clean, modern, and responsive website designs with attractive layouts, intuitive navigation, and user-friendly interfaces.",
     details:
-      "Layouts are built in React and styled so they stay readable on phones and desktops. I plan the page structure, spacing, and calls to action before writing the interface.",
+      "I focus on visual consistency, accessibility, responsive layouts, and engaging user experiences using HTML, CSS, Tailwind CSS, and modern frontend tools.",
   },
   {
-    title: "Web Development",
+    title: "Full Stack Development",
+    icon: FaCode,
     description:
-      "I develop fast, responsive, and functional websites using modern web technologies. I focus on clean code, smooth performance, and user-friendly features that work seamlessly across all devices. My goal is to build reliable and interactive web solutions",
+      "Building functional and responsive web applications with modern frontend and backend technologies.",
     details:
-      "The front end is JavaScript and React. Server work uses Node.js for APIs, forms, and data. Python covers scripts and smaller backend tasks when that fits the project.",
+      "I develop interactive interfaces using React and JavaScript, build server-side applications using Node.js and Express.js, and manage application data using PostgreSQL and MongoDB.",
   },
   {
-    title: "Mobile App Development",
+    title: "AI & Machine Learning",
+    icon: FaBrain,
     description:
-      "I create responsive and high-performance mobile applications focused on a great user experience. I develop clean, efficient, and scalable apps that work smoothly across different devices. My goal is to turn ideas into reliable mobile solutions ",
+      "Exploring intelligent software solutions through machine learning, data processing, and image classification.",
     details:
-      "I start from a responsive React interface, then shape navigation and touch targets so the same product works well on a phone screen.",
+      "My interests include Python, machine learning algorithms, deep learning, convolutional neural networks, and practical AI projects.",
   },
 ];
 
@@ -33,56 +42,74 @@ const Services = () => {
       id="services"
       className="max-w-[1200px] mx-auto px-6 py-16 overflow-hidden"
     >
-      <div className="text-center mb-12">
-        <h2 className="text-3xl sm:text-4xl mt-10 font-bold text-zinc-900 dark:text-white">
-          My Services
+      {/* Heading */}
+      <div className="text-center mb-14">
+        <span className="inline-block px-4 py-1.5 rounded-full bg-red-500/10 text-red-600 text-xs font-semibold mb-5">
+          WHAT I OFFER
+        </span>
+
+        <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white">
+          My <span className="text-red-600">Services</span>
         </h2>
-        <p className="mt-4 text-zinc-600 dark:text-zinc-300 text-base sm:text-lg">
-          Services I provide to create modern and responsive digital solutions.
+
+        <p className="mt-5 text-zinc-600 dark:text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto">
+          I create practical digital solutions through modern web
+          development, creative design, and emerging AI technologies.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Service Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
         {services.map((service, index) => {
           const open = openIndex === index;
+          const Icon = service.icon;
 
           return (
             <div
               key={service.title}
-              className="bg-red-100 dark:bg-zinc-900 rounded-2xl p-6 sm:p-8 min-h-[450px] flex flex-col shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2"
+              className="bg-red-50 dark:bg-zinc-900 rounded-2xl p-7 flex flex-col shadow-sm border border-red-100 dark:border-zinc-800 hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
             >
-              <h5 className="text-2xl text-center text-red-600 font-bold">
-                {service.title}
-              </h5>
+              {/* Icon */}
+              <div className="w-14 h-14 rounded-xl bg-red-100 dark:bg-red-500/10 flex items-center justify-center mb-6">
+                <Icon className="text-2xl text-red-600" />
+              </div>
 
-              <p className="mt-8 text-base sm:text-lg leading-8 text-zinc-800 dark:text-zinc-200">
+              {/* Title */}
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                {service.title}
+              </h3>
+
+              {/* Description */}
+              <p className="mt-5 text-base leading-7 text-zinc-700 dark:text-zinc-300">
                 {service.description}
               </p>
 
+              {/* Additional Details */}
               {open && (
-                <p className="mt-4 text-base leading-7 text-zinc-700 dark:text-zinc-300">
+                <p className="mt-4 text-sm leading-7 text-zinc-600 dark:text-zinc-400 border-t border-red-200 dark:border-zinc-700 pt-4">
                   {service.details}
                 </p>
               )}
 
-              <div className="mt-auto pt-8 flex flex-col items-center gap-3">
+              {/* Buttons */}
+              <div className="mt-auto pt-8 flex flex-col items-center gap-4">
                 <button
                   type="button"
-                  onClick={() => setOpenIndex(open ? null : index)}
-                  className="px-8 py-3 rounded-full border-2 border-red-600 font-semibold text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 transform hover:scale-105"
+                  onClick={() =>
+                    setOpenIndex(open ? null : index)
+                  }
                   aria-expanded={open}
+                  className="px-7 py-3 rounded-full border-2 border-red-600 font-semibold text-red-600 hover:bg-red-600 hover:text-white transition-all duration-300 hover:scale-105"
                 >
                   {open ? "Show Less" : "Read More"}
                 </button>
 
-                {open && (
-                  <Link
-                    to={`/contact?service=${encodeURIComponent(service.title)}`}
-                    className="text-sm font-semibold text-zinc-800 dark:text-zinc-100 underline hover:text-red-600"
-                  >
-                    Ask about this service
-                  </Link>
-                )}
+                <Link
+                  to={`/contact?service=${encodeURIComponent(service.title)}`}
+                  className="text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-red-600 transition-colors"
+                >
+                  Discuss a Project →
+                </Link>
               </div>
             </div>
           );

@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -19,6 +20,14 @@ app.use(
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
+app.use(express.json());
+app.use("/api/contact", contactRoutes);
+
+app.get("/", (req, res) => {
+  res.json({ message: "Portfolio backend is running!" });
+});
+
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

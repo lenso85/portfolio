@@ -9,10 +9,11 @@ import {
   FaBriefcase,
 } from "react-icons/fa";
 
+// Contact email
 const EMAIL = "lensegudisa094@gmail.com";
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+// Backend API URL
+const API_URL = import.meta.env.VITE_API_URL;
 
 const services = [
   "Web Design",
@@ -45,11 +46,13 @@ const Contact = () => {
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
+
   const [feedback, setFeedback] = useState({
     type: "",
     message: "",
   });
 
+  // Get selected service from URL
   useEffect(() => {
     const service = searchParams.get("service");
 
@@ -64,6 +67,7 @@ const Contact = () => {
     }
   }, [searchParams]);
 
+  // Update form fields
   const updateField = (event) => {
     const { name, value } = event.target;
 
@@ -83,6 +87,7 @@ const Contact = () => {
     });
   };
 
+  // Validate form
   const validate = () => {
     const next = {};
 
@@ -99,13 +104,13 @@ const Contact = () => {
     }
 
     if (form.message.trim().length < 10) {
-      next.message =
-        "Please describe your project in at least 10 characters.";
+      next.message = "Please describe your project in at least 10 characters.";
     }
 
     return next;
   };
 
+  // Submit contact form
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -116,6 +121,14 @@ const Contact = () => {
       setFeedback({
         type: "error",
         message: "Please correct the errors in the form.",
+      });
+      return;
+    }
+
+    if (!API_URL) {
+      setFeedback({
+        type: "error",
+        message: "Backend API URL is not configured.",
       });
       return;
     }
@@ -143,17 +156,25 @@ const Contact = () => {
         }),
       });
 
+      // Safely handle the response
+      const contentType = response.headers.get("content-type");
+
+      if (!contentType || !contentType.includes("application/json")) {
+        throw new Error(
+          "The server returned an invalid response. Please check your backend deployment and API URL.",
+        );
+      }
+
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to submit your message."
-        );
+        throw new Error(data.message || "Failed to submit your message.");
       }
 
       setFeedback({
         type: "success",
         message:
+          data.message ||
           "Thank you! Your project inquiry has been submitted successfully.",
       });
 
@@ -165,8 +186,7 @@ const Contact = () => {
       setFeedback({
         type: "error",
         message:
-          error.message ||
-          "Unable to send your message. Please try again.",
+          error.message || "Unable to send your message. Please try again.",
       });
     } finally {
       setSubmitting(false);
@@ -179,7 +199,6 @@ const Contact = () => {
   return (
     <section id="contact" className="py-20 px-5 relative overflow-hidden">
       <div className="container mx-auto max-w-6xl relative z-10">
-
         {/* Heading */}
         <div className="text-center mb-14">
           <span className="text-red-600 font-semibold tracking-widest uppercase text-sm">
@@ -199,13 +218,9 @@ const Contact = () => {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-
           {/* Contact Information */}
           <div className="lg:col-span-1 bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-8 text-white shadow-xl border border-zinc-700">
-
-            <h3 className="text-2xl font-bold mb-4">
-              Get in Touch
-            </h3>
+            <h3 className="text-2xl font-bold mb-4">Get in Touch</h3>
 
             <p className="text-zinc-300 mb-10 leading-relaxed">
               I'd love to hear about your ideas, projects, or opportunities.
@@ -213,7 +228,6 @@ const Contact = () => {
             </p>
 
             <div className="space-y-7">
-
               <div className="flex items-start gap-4">
                 <FaEnvelope className="text-xl mt-1 text-zinc-300" />
 
@@ -248,16 +262,12 @@ const Contact = () => {
                   </p>
                 </div>
               </div>
-
             </div>
 
             <div className="mt-12">
-              <h4 className="font-semibold mb-4">
-                Connect with me
-              </h4>
+              <h4 className="font-semibold mb-4">Connect with me</h4>
 
               <div className="flex gap-4">
-
                 <a
                   href="https://github.com/lenso85"
                   target="_blank"
@@ -277,20 +287,17 @@ const Contact = () => {
                 >
                   <FaLinkedin size={20} />
                 </a>
-
               </div>
             </div>
           </div>
 
           {/* Project Inquiry Form */}
           <div className="lg:col-span-2">
-
             <form
               onSubmit={handleSubmit}
               noValidate
               className="bg-white dark:bg-zinc-900 p-7 sm:p-10 rounded-3xl border border-gray-200 dark:border-zinc-700 shadow-lg space-y-5"
             >
-
               <div>
                 <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
                   Tell Me About Your Project
@@ -318,7 +325,6 @@ const Contact = () => {
 
               {/* Name and Email */}
               <div className="grid sm:grid-cols-2 gap-5">
-
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
                     Full Name *
@@ -333,9 +339,7 @@ const Contact = () => {
                   />
 
                   {errors.name && (
-                    <p className="text-red-600 text-sm mt-1">
-                      {errors.name}
-                    </p>
+                    <p className="text-red-600 text-sm mt-1">{errors.name}</p>
                   )}
                 </div>
 
@@ -354,12 +358,9 @@ const Contact = () => {
                   />
 
                   {errors.email && (
-                    <p className="text-red-600 text-sm mt-1">
-                      {errors.email}
-                    </p>
+                    <p className="text-red-600 text-sm mt-1">{errors.email}</p>
                   )}
                 </div>
-
               </div>
 
               {/* Company */}
@@ -379,7 +380,6 @@ const Contact = () => {
 
               {/* Service and Budget */}
               <div className="grid sm:grid-cols-2 gap-5">
-
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
                     Service Needed *
@@ -427,7 +427,6 @@ const Contact = () => {
                     ))}
                   </select>
                 </div>
-
               </div>
 
               {/* Project Description */}
@@ -446,9 +445,7 @@ const Contact = () => {
                 />
 
                 {errors.message && (
-                  <p className="text-red-600 text-sm mt-1">
-                    {errors.message}
-                  </p>
+                  <p className="text-red-600 text-sm mt-1">{errors.message}</p>
                 )}
               </div>
 
@@ -460,15 +457,13 @@ const Contact = () => {
               >
                 <FaPaperPlane />
 
-                {submitting
-                  ? "Sending..."
-                  : "Send Project Inquiry"}
+                {submitting ? "Sending..." : "Send Project Inquiry"}
               </button>
 
               <p className="text-xs text-center text-gray-500 dark:text-gray-400">
-                Your project inquiry will be securely submitted to my portfolio database.
+                Your project inquiry will be securely submitted to my portfolio
+                database.
               </p>
-
             </form>
           </div>
         </div>
